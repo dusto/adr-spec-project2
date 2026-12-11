@@ -9,16 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - id: pin
-        run: echo "ref=$(cat .architecture-version)" >> "$GITHUB_OUTPUT"
-      # The architecture repo at the PINNED tag, so later edits there never change
-      # what this repo is validated against. Bump .architecture-version deliberately.
+      # ADRs are append-only (G-0005 R4), so check citations against the
+      # architecture repo's main: a newly accepted or superseded ADR is seen at once.
       - uses: actions/checkout@v4
         with:
           repository: dusto/adr-spec-architecture
-          ref: ${{ steps.pin.outputs.ref }}
+          ref: main
           path: .arch
-      - name: Local ADR index is up to date
-        run: .arch/scripts/gen-adr-index.sh docs/adr --check
-      - name: ADR references are valid
+      - name: Pinned design/contracts tag exists
+        run: git -C .arch fetch -q --tags && git -C .arch rev-parse -q --verify "refs/tags/$(cat .architecture-version)"
+      - name: No local ADRs; citations valid and accepted
         run: .arch/scripts/check-adr-refs.sh .

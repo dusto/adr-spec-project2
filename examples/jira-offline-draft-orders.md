@@ -1,7 +1,11 @@
 # Example: Jira Story + Sub-tasks for `offline-draft-orders`
 
-> **Illustration only.** In real use this content exists only in Jira, never in the
-> repo. Work items are ephemeral; the repo keeps the spec, design history and ADRs.
+> **Illustration only.** In real use this content exists only in Jira, never in a
+> repo. Work items are ephemeral; the code repo keeps the spec, the architecture repo
+> keeps the ADRs.
+>
+> Note the ordering: the ADR decisions were merged in the architecture repo **before**
+> this Story's code work started, so there is no "accept the ADR" sub-task.
 
 ---
 
@@ -16,7 +20,7 @@ duplicate order.
 - PR: `adr-spec-project2#<n>` (contains `openspec/changes/offline-draft-orders/`)
 - Living spec after merge: `openspec/specs/checkout/spec.md`
 - Contract (unchanged): `adr-spec-architecture/design/contracts/orders-api.md@v0.1.0`
-- New ADR: B-0002 (proposed in the PR)
+- ADR PRs, decided first: B-0002 **accepted**; server-side store **rejected** (kept in `adr/project2/`) <!-- adr-check:ignore -->
 
 *Constraints*
 - G-0002 R3: no automatic retry of a non-idempotent call without an `Idempotency-Key`
@@ -94,18 +98,17 @@ submission" badge.
 
 ---
 
-## Sub-task STORE-127: Archive spec + accept ADR
+## Sub-task STORE-127: Archive the spec
 
-*Goal:* Fold the change into living docs before merge.
+*Goal:* Fold the change into the living spec before merge.
 
-*Files:* `openspec/`, `docs/adr/B-0002-*.md`, `docs/adr/README.md`
+*Files:* `openspec/`
 
-*Contract:* `openspec archive offline-draft-orders`. Set B-0002 `Status: accepted`.
-Regenerate the ADR index.
+*Contract:* `openspec archive offline-draft-orders` moves the delta into
+`openspec/specs/checkout/spec.md` and removes the change folder.
 
 *Verify:*
 ```sh
-../adr-spec-architecture/scripts/gen-adr-index.sh docs/adr --check
 ../adr-spec-architecture/scripts/check-adr-refs.sh .
 ```
 

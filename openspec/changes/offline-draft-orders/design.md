@@ -4,9 +4,9 @@
 
 1. **Mint the id and key at draft creation.** Both are UUIDv7 (G-0004 R1). Because they
    never change, any number of submission attempts collapse into one order
-   (G-0002 R3). → *Promoted to ADR B-0002 R2*: a future "regenerate key on retry"
+   (G-0002 R3). → *ADR PR → accepted as B-0002 R2*: a future "regenerate key on retry"
    tweak would silently break deduplication.
-2. **Drafts live in IndexedDB.** → *Promoted to ADR B-0002 R1* as "browser only, never
+2. **Drafts live in IndexedDB.** → *ADR PR → accepted as B-0002 R1*: "browser only, never
    server". Persisting server-side would violate B-0001 R1, and that is exactly
    the kind of rule someone could later break without knowing.
 3. **Submission trigger:** the `online` event plus a retry with exponential backoff
@@ -18,9 +18,10 @@
 
 - **Service-worker Background Sync only:** not available in all target browsers.
   Kept as a progressive enhancement idea, not a design decision.
-- **Server-side draft store:** violates B-0001 R1 (see 2).
+- **Server-side draft store:** violates B-0001 R1 (see 2). Recorded as its own ADR and
+  merged as **rejected** (B-0003), so the reasoning outlives this change. <!-- adr-check:ignore -->
 
 ## Risks
 
 - Orders A-side behavior on replay is promised by the global rule (G-0002 R3), not by
-  Orders' local ADRs. Storefront depends only on the global rule (G-0001 R3).
+  Orders' local ADRs. Storefront depends only on the global rule (G-0005 R3).

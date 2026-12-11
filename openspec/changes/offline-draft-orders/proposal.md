@@ -1,7 +1,8 @@
 # Proposal: Offline draft orders
 
 - Change ID: `offline-draft-orders` · Jira: STORE-123 (example)
-- Respects: G-0002 R3, G-0004 R1–R2, B-0001 R1 · Introduces: B-0002 (proposed, this PR)
+- Respects: G-0002 R3, G-0004 R1–R2, B-0001 R1, B-0002 R1–R2
+- Decided first (architecture repo): B-0002 accepted; the server-side alternative rejected <!-- adr-check:ignore -->
 
 ## Why
 
@@ -25,4 +26,4 @@ Mobile users lose their checkout when connectivity drops between "confirm" and t
 ## Impact
 
 - Storefront only. Spec: `checkout` (one ADDED, one MODIFIED requirement).
-- New local ADR B-0002.
+- No ADRs in this PR: they were decided first in the architecture repo (G-0005 R6).
