@@ -1,27 +1,34 @@
 # adr-spec-project2: Storefront (example)
 
-Example **code repo** in a multi-repo ADR/spec setup. It plays the *Storefront*: it
-**consumes** the Orders API v2 provided by
+Example **code repo** in a multi-repo ADR + OpenSpec Store setup. It plays the
+*Storefront*: it **consumes** the Orders API v2 provided by
 [adr-spec-project1](https://github.com/dusto/adr-spec-project1). There is no real code;
 the point is where each kind of document lives.
 
-- ADR prefix **`B`**. Its ADRs live in the architecture repo:
-  [`adr/project2/`](https://github.com/dusto/adr-spec-architecture/tree/main/adr/project2)
-- Process, global rules, templates: [adr-spec-architecture](https://github.com/dusto/adr-spec-architecture)
+- **OpenSpec Store & architecture repo:** [adr-spec-architecture](https://github.com/dusto/adr-spec-architecture)
+- **ADR prefix `B`:** [`adr/project2/`](https://github.com/dusto/adr-spec-architecture/tree/main/adr/project2)
+- **Living specs:** [`openspec/specs/project2/`](https://github.com/dusto/adr-spec-architecture/tree/main/openspec/specs/project2)
+- **In-flight change example:** [`openspec/changes/offline-draft-orders/`](https://github.com/dusto/adr-spec-architecture/tree/main/openspec/changes/offline-draft-orders)
+- **Consumed contract:** [`openspec/specs/contracts/orders-api/spec.md`](https://github.com/dusto/adr-spec-architecture/blob/main/openspec/specs/contracts/orders-api/spec.md)
 
 ```
-AGENTS.md                                pointer to shared rules + local facts
-.architecture-version                    pinned tag for design/contracts
-openspec/specs/checkout/                 living spec: what checkout does now
-openspec/changes/offline-draft-orders/   an IN-FLIGHT change, as it looks in its code PR
-examples/                                what the Jira Story + Sub-tasks would contain
+AGENTS.md                                  pointer to shared rules + local facts
+.architecture-version                      optional pinned tag for cross-repo contracts
+openspec/config.yaml                       config-only OpenSpec Store pointer (`store: adr-spec-architecture`)
+examples/work-item-offline-draft-orders.md illustration of a 1:1 issue-tracker work item
 ```
 
 What this repo shows, end to end:
-1. **Draft**: `openspec/changes/offline-draft-orders/` (proposal, design, tasks, spec delta).
-2. **Decide first**: the design produced two ADR PRs in the architecture repo:
-   B-0002 (browser-only drafts) merged as **accepted**, and the server-side
+1. **Pure code repo (G-0006 R1):** no ADRs and no local `openspec/specs/` or
+   `openspec/changes/` live here—only `openspec/config.yaml` pointing to the central
+   OpenSpec Store.
+2. **Decide first:** in `adr-spec-architecture`, `offline-draft-orders` produced two ADR
+   PRs: B-0002 (browser-only drafts) merged as **accepted**, and the server-side
    alternative merged as **rejected**, kept with its reasoning.
-3. **Implement**: this repo's code PR cites only accepted ADRs; before merge the
-   change is archived into `openspec/specs/checkout`.
-4. **Work**: `examples/jira-offline-draft-orders.md` (in real use, only in Jira).
+3. **Draft & implement:** `openspec/changes/offline-draft-orders/` lives in the central
+   store while code commits/PRs merge here. Once all code lands, a single store PR runs
+   `openspec archive offline-draft-orders` to fold deltas into
+   `openspec/specs/project2/checkout/spec.md`.
+4. **Work tracking:** `examples/work-item-offline-draft-orders.md` shows a lean,
+   tool-agnostic work item linking 1:1 to the store change (without mirroring `tasks.md`
+   into sub-tasks).

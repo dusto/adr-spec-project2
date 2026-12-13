@@ -9,14 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # ADRs are append-only (G-0005 R4), so check citations against the
-      # architecture repo's main: a newly accepted or superseded ADR is seen at once.
+      # ADRs are append-only (G-0006 R4), so check citations and store invariants
+      # against the central architecture store's main branch.
       - uses: actions/checkout@v4
         with:
           repository: dusto/adr-spec-architecture
           ref: main
           path: .arch
-      - name: Pinned design/contracts tag exists
-        run: git -C .arch fetch -q --tags && git -C .arch rev-parse -q --verify "refs/tags/$(cat .architecture-version)"
-      - name: No local ADRs; citations valid and accepted
+      - name: Pinned contract tag exists (when .architecture-version is present)
+        run: |
+          if [ -f .architecture-version ]; then
+            git -C .arch fetch -q --tags
+            git -C .arch rev-parse -q --verify "refs/tags/$(cat .architecture-version)"
+          fi
+      - name: Store config valid; no local ADRs or specs; citations accepted
         run: .arch/scripts/check-adr-refs.sh .
